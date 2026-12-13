@@ -12,11 +12,10 @@ except ImportError:
     print("sounddevice not installed. Install with: pip install sounddevice")
     sd = None
 
-class AudioGenerator:
+class AudioGenerator(ttk.Frame):
     def __init__(self, root):
-        self.root = root
-        self.root.title("Audio Generator by Dr. Mosab Hawarey")
-        self.root.geometry("1000x700")
+        super().__init__(root)
+        self.root = self
         
         # Audio parameters
         self.sample_rate = 44100
@@ -133,7 +132,7 @@ class AudioGenerator:
     def validate_duration(self):
         try:
             duration = float(self.duration_var.get())
-            if duration < 0.1 or duration > 18000:
+            if not np.isfinite(duration) or duration < 0.1 or duration > 18000:
                 self.duration_entry.configure(style="Error.TEntry")
                 return False
             else:
@@ -146,7 +145,7 @@ class AudioGenerator:
     def validate_frequency(self):
         try:
             freq = float(self.freq_var.get())
-            if freq < 7 or freq > 22050:
+            if not np.isfinite(freq) or freq < 7 or freq > 22050:
                 self.freq_entry.configure(style="Error.TEntry")
                 return False
             else:
@@ -366,12 +365,15 @@ class AudioGenerator:
 
 def main():
     root = tk.Tk()
+    root.title("Audio Generator by Dr. Mosab Hawarey")
+    root.geometry("1100x750")
     
     # Configure error style for entry validation
     style = ttk.Style()
     style.configure("Error.TEntry", fieldbackground="pink")
     
     app = AudioGenerator(root)
+    app.pack(fill=tk.BOTH, expand=True)
     root.mainloop()
 
 if __name__ == "__main__":
