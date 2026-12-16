@@ -40,6 +40,31 @@ python sound.py
 
 ## Audio Studio
 
+### Mixing table
+
+Open the **Mixing table** tab to mix a list of sounds with individual levels:
+
+1. Use **Browse MAT**, confirm the sample rate, then **Add MAT cells** in the
+   table. Each cell becomes a separate A row. **Add current sound** also adds
+   a generated sound, WAV, or selected MAT sound.
+2. Load or generate the background sound, then click **Capture current as B**.
+   Click **Apply B to all**, or select particular rows and **Apply B to selected**.
+   Rows retain their assigned B even if you later capture a different one.
+3. Select a row, edit **A level** and **B level** (0–2; 1 is the original level),
+   then **Apply levels to selected** or press Enter. Ctrl/Shift selection lets
+   you adjust several rows together. Levels stay independent for other rows.
+4. Click **Preview row** (or double-click a row) to plot its mix; use the main
+   **Play sound** button to listen.
+5. Select the rows to save and click **Export selected**. Each becomes a WAV
+   named after its source cell. Existing files are preserved with numbered
+   suffixes. The Result column reports successful exports, normalization, or
+   errors for individual rows.
+
+The table uses the same simultaneous-start mixing, sample-rate conversion,
+silence padding, channel handling, and peak normalization as the two-sound mixer.
+For MAT files without a stored sample rate, enter it before adding rows; the
+table retains that rate even if the MAT sample-rate field changes later.
+
 To mix two sounds, generate or load the first sound and click **Use current sound
 as A**. Generate or load the second (including a different MAT cell) and click
 **Use current sound as B**. Set their levels (0 = mute, 1 = original level), then

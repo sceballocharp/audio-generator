@@ -14,6 +14,7 @@ from matplotlib.figure import Figure
 from sound import AudioGenerator, sd
 from mat_audio import read_mat_cells, prepare_mat_sound
 from audio_mix import mix_audio
+from mixing_table import MixingTable
 
 
 def read_wav(path, max_seconds=300):
@@ -107,8 +108,12 @@ class AudioStudio(ttk.Frame):
         self.mat_hint = tk.StringVar(value="Browse a MAT file, then choose a sound cell.")
         ttk.Label(mat_toolbar, textvariable=self.mat_hint).pack(side="left", padx=8)
 
-        mixer = ttk.LabelFrame(self, text="Mix two sounds — load or generate a sound, then capture it as A or B", padding=4)
-        mixer.pack(fill="x", padx=8, pady=(0, 6))
+        mixing_tabs = ttk.Notebook(self)
+        mixing_tabs.pack(fill="x", padx=8, pady=(0, 6))
+        mixer = ttk.Frame(mixing_tabs, padding=4)
+        mixing_tabs.add(mixer, text="Two-sound mixer")
+        self.mixing_table = MixingTable(mixing_tabs, self)
+        mixing_tabs.add(self.mixing_table, text="Mixing table")
         for row, slot in enumerate(("A", "B")):
             button = ttk.Button(mixer, text=f"Use current sound as {slot}",
                                 command=lambda slot=slot: self.capture_mix_source(slot))
